@@ -2,31 +2,83 @@
 <html lang="es">
 
 <head>
-  <meta charset="UTF-8" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Admin - Cartitas</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin - Cartitas</title>
+    <meta name="description" content="Para escribir los mensajitos y ver cuáles se leyeron.">
+    <meta name="theme-color" content="#fff5f8">
 
-  <link rel="icon" type="image/svg+xml" href="./img/amor.png">
+    <link rel="icon" type="image/png" href="./img/icono-64.png">
+    <link rel="apple-touch-icon" href="./img/icono-180.png">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;600;700&display=swap"
-    rel="stylesheet">
+    <!-- Fuentes de Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;600;700&display=swap"
+        rel="stylesheet">
 
-  <link rel="stylesheet" href="./css/estilos.css" />
-
-  <!-- Google Identity Services (OAuth token) -->
-  <script src="https://accounts.google.com/gsi/client" async defer></script>
-
+    <!-- El navegador guarda estos archivos unos minutos: subir el número de "v" hace que
+         todos reciban la versión nueva enseguida -->
+    <link rel="stylesheet" href="./css/estilos.css?v=2">
+    <script type="module" src="./js/admin.js?v=2"></script>
+    <link rel="modulepreload" href="./js/almacen.js">
+    <link rel="modulepreload" href="./js/conexion.js">
+    <link rel="modulepreload" href="./js/config.js">
+    <link rel="modulepreload" href="./js/fechas.js">
+    <link rel="modulepreload" href="./js/mensajes.js">
+    <link rel="modulepreload" href="./js/oauth.js">
+    <link rel="modulepreload" href="./js/planilla.js">
+    <link rel="modulepreload" href="./js/sheets.js">
 </head>
 
 <body>
-  <header></header>
-  <main></main>
-  <footer></footer>
+    <header>
+        <div class="titulo admin">
+            <h1>Admin</h1>
+            <p class="sub">Escribí mensajitos y quedarán guardados para siempre 💌</p>
 
-  <script src="./js/admin.js"></script>
+            <div class="header-row-2">
+                <div class="sync-pill" id="estado" role="status">
+                    <span class="sync-dot"></span>
+                    <span id="estado-texto">Cargando…</span>
+                </div>
+                <button type="button" class="btn-connect" id="btn-actualizar">Conectar</button>
+            </div>
+
+            <p class="cuenta" id="cuenta" hidden>
+                <span id="cuenta-email"></span>
+                <button type="button" class="btn-enlace" id="btn-cuenta">Cambiar cuenta</button>
+            </p>
+        </div>
+    </header>
+
+    <main>
+        <p class="aviso" id="aviso" role="status" hidden></p>
+
+        <p class="hero" id="vacio">Cargando…</p>
+        <section id="ultimo" aria-label="Último mensajito"></section>
+
+        <form class="agregarMensaje" id="form-mensaje">
+            <label for="texto-msg">Mensajito:</label>
+            <textarea id="texto-msg" name="mensaje" rows="3" enterkeyhint="send" placeholder="Ej: Te amo"></textarea>
+            <p class="aviso" id="aviso-form" role="alert" hidden></p>
+            <button type="submit">Guardar 💌</button>
+        </form>
+
+        <section class="timeline" id="mensajes" aria-label="Mensajitos"></section>
+    </main>
+
+    <!-- Molde de cada mensajito: el script lo copia y lo completa -->
+    <template id="plantilla-mensaje">
+        <article class="msg-card">
+            <div class="msg-toprow">
+                <p class="msg-texto"></p>
+                <span class="like-view"></span>
+            </div>
+            <p class="msg-fecha"></p>
+            <p class="msg-marcado"></p>
+        </article>
+    </template>
 </body>
 
 </html>
